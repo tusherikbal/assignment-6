@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  scroll-behavior: smooth;
 }
 
 @theme inline {
@@ -28,3 +29,4 @@ body {
 .font-display {
   font-family: var(--font-oswald), sans-serif;
 }
+

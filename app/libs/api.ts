@@ -111,6 +111,7 @@ async function fetchFromEndpoints(urls: string[]): Promise<Response> {
 export async function getAllWorkouts(): Promise<Workout[]> {
   const res = await fetchFromEndpoints([PRIMARY_API, FALLBACK_API]);
   const json = await res.json();
+  console.log("Fit Log API response:", json);
   const list = extractList(json);
   return list.map((item, idx) => normalizeWorkout(item, idx));
 }
