@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { Workout } from "@/app/types/workout";
+
 const PLAN_KEY = "fitlog_today_plan_v1";
 const SAVED_KEY = "fitlog_saved_workouts_v1";
 const DONE_KEY = "fitlog_completed_ids_v1";
@@ -23,6 +24,8 @@ interface FitLogContextType {
   toggleSave: (workout: Workout) => void;
   removeFromSaved: (id: string) => void;
   markAsDone: (id: string) => void;
+  toggleDone: (id: string) => void;
+  clearPlan: () => void;
   isInPlan: (id: string) => boolean;
   isSaved: (id: string) => boolean;
   isCompleted: (id: string) => boolean;
@@ -140,6 +143,26 @@ export function FitLogProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const toggleDone = useCallback(
+    (id: string) => {
+      setCompletedIds((prev) => {
+        if (prev.includes(id)) {
+          showToast("Marked as incomplete");
+          return prev.filter((doneId) => doneId !== id);
+        }
+        showToast("Workout marked as done");
+        return [...prev, id];
+      });
+    },
+    [showToast]
+  );
+
+  const clearPlan = useCallback(() => {
+    setTodayPlan([]);
+    setCompletedIds([]);
+    showToast("Today's plan cleared");
+  }, [showToast]);
+
   const isInPlan = useCallback(
     (id: string) => todayPlan.some((item) => item.id === id),
     [todayPlan]
@@ -168,6 +191,8 @@ export function FitLogProvider({ children }: { children: React.ReactNode }) {
         toggleSave,
         removeFromSaved,
         markAsDone,
+        toggleDone,
+        clearPlan,
         isInPlan,
         isSaved,
         isCompleted,
