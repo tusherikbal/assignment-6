@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getAllWorkouts } from "@/app/libs/api";
 import { Workout } from "@/app/types/workout";
 import { useFitLog } from "@/context/FitlogContext";
 
-export default function WorkoutDetailPage() {
+function WorkoutDetailContent() {
   const params = useParams<{ id: string }>();
   const workoutId = params?.id;
 
@@ -98,7 +98,6 @@ export default function WorkoutDetailPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-14">
-      {/* Back Link */}
       <div className="mb-8">
         <Link
           href="/#library"
@@ -108,9 +107,7 @@ export default function WorkoutDetailPage() {
         </Link>
       </div>
 
-      {/* Main Content */}
       <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-        {/* Left: Image & Quick Info */}
         <div className="space-y-4 md:col-span-5">
           <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900">
             {!imgError && workout.image ? (
@@ -145,7 +142,6 @@ export default function WorkoutDetailPage() {
           </div>
         </div>
 
-        {/* Right: Details, Metrics & Actions */}
         <div className="space-y-6 md:col-span-7">
           <div>
             <div className="mb-3 flex flex-wrap gap-2">
@@ -168,7 +164,6 @@ export default function WorkoutDetailPage() {
             </p>
           </div>
 
-          {/* Metrics Grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <div className="rounded-xl border border-neutral-800 bg-neutral-900/80 p-3.5">
               <p className="text-xs text-neutral-400">Sets</p>
@@ -196,7 +191,6 @@ export default function WorkoutDetailPage() {
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-wrap gap-3 pt-1">
             <button
               type="button"
@@ -223,7 +217,6 @@ export default function WorkoutDetailPage() {
             </button>
           </div>
 
-          {/* Instructions */}
           {workout.instructions.length > 0 && (
             <div className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6">
               <h2 className="font-display text-xl font-bold text-white uppercase">
@@ -244,5 +237,19 @@ export default function WorkoutDetailPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function WorkoutDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+          <div className="h-72 animate-pulse rounded-2xl bg-neutral-900" />
+        </div>
+      }
+    >
+      <WorkoutDetailContent />
+    </Suspense>
   );
 }
